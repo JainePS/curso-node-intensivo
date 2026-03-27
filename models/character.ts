@@ -9,14 +9,31 @@ export type Character = InferInput<typeof CharacterSchema> & { id: number }
 
 const characters: Map<number, Character> = new Map();
 
+/**
+ * Returns all characters currently stored in memory.
+ *
+ * @returns A list containing every character.
+ */
 export const getAllCharacters = (): Character[] => {
     return Array.from(characters.values())
 }
 
+/**
+ * Finds a character by its unique identifier.
+ *
+ * @param id - Character identifier.
+ * @returns The matching character, or undefined when not found.
+ */
 export const getCharacterById = (id: number): Character | undefined => {
     return characters.get(id)
 }
 
+/**
+ * Creates a new character with a generated id and stores it.
+ *
+ * @param character - Character payload to be persisted.
+ * @returns The newly created character including its generated id.
+ */
 export const addCharacter = (character: Character): Character => {
 
     const newCharacter = {
@@ -29,6 +46,13 @@ export const addCharacter = (character: Character): Character => {
     return newCharacter
 }
 
+/**
+ * Updates an existing character by id.
+ *
+ * @param id - Identifier of the character to update.
+ * @param updatedCharacter - New character data.
+ * @returns The updated character, or null when no character exists with that id.
+ */
 export const updateCharacter = (id: number, updatedCharacter: Character): Character | null => {
     if (!characters.has(id)) {
         console.error(`Character with id: ${id} not found`);
@@ -40,6 +64,12 @@ export const updateCharacter = (id: number, updatedCharacter: Character): Charac
     return updatedCharacter
 }
 
+/**
+ * Deletes a character by id.
+ *
+ * @param id - Identifier of the character to remove.
+ * @returns True when deleted, false when the character does not exist.
+ */
 export const deleteCharacter = (id: number): boolean => {
     if(!characters.has(id)){
         console.error(`Character with id: ${id} not found`);
