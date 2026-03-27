@@ -7,6 +7,15 @@ export interface AuthenticatedRequest extends IncomingMessage {
     user?: JwtPayload | string,
 }
 
+/**
+ * Validates the bearer token from the Authorization header.
+ * It blocks requests with missing, revoked, or invalid tokens and
+ * attaches the decoded token payload to the request when valid.
+ *
+ * @param req - Incoming HTTP request that may contain the token header.
+ * @param res - HTTP response used to return authentication errors.
+ * @returns True when authentication succeeds, otherwise false.
+ */
 export const authenticateToken = async (
     req: AuthenticatedRequest,
     res: ServerResponse
