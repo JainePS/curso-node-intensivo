@@ -40,7 +40,7 @@ export const createUser = async(
     const newUser: User = {
         id: Date.now(), 
         email, 
-        password,
+        password: hashPassword,
         role: Role.USER
     }
 
